@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="passbook">
+  <div>
+    <h1>{{ name }}</h1>
+    <p>Account number {{ acc }}</p>
+  </div>
+  <p class="balance"><span>Available balance</span>{{ balance|money }}</p>
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="token" value="{{ session.token }}">
+    <button class="plain">Log out</button>
+  </form>
+</section>
+
+<div class="actions">
+  {% for action, title in [('deposit', 'Deposit'), ('withdraw', 'Withdraw'), ('transfer', 'Transfer')] %}
+  <form method="post" class="panel">
+    <h2>{{ title }}</h2>
+    <input type="hidden" name="token" value="{{ session.token }}">
+    <input type="hidden" name="action" value="{{ action }}">
+    {% if action == 'transfer' %}
+    <label>To account <input name="target" inputmode="numeric" required></label>
+    {% endif %}
+    <label>Amount (₹) <input type="number" name="amount" min="0.01" step="0.01" required></label>
+    <button>{{ title }}</button>
+  </form>
+  {% endfor %}
+</div>
+
+<section class="panel scroll">
+  <h2>Recent transactions</h2>
+  {% if rows %}
+  <table>
+    <tr><th>Date</th><th>Type</th><th>Amount</th><th>Balance</th></tr>
+    {% for date, kind, amount, after in rows %}
+    <tr><td>{{ date }}</td><td>{{ kind }}</td><td>{{ amount|money }}</td><td>{{ after|money }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>No transactions yet. Make a deposit to get started.</p>
+  {% endif %}
+</section>
+{% endblock %}

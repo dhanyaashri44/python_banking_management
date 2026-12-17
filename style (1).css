@@ -1,0 +1,28 @@
+:root { --ink:#14233b; --blue:#1f4e8c; --paper:#eef4f1; --white:#fff; --line:#c5d6d0; --red:#a12d2f; --green:#1d6b45; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 Verdana, sans-serif; }
+header { background: var(--ink); color: var(--white); padding: 1rem; text-align: center; font: 1.25rem Georgia, serif; }
+main { max-width: 56rem; margin: 2rem auto; padding: 0 1rem; }
+h1, h2 { font-family: Georgia, serif; margin: 0 0 .75rem; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.2rem; }
+a { color: var(--blue); }
+.panel { background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem; }
+.narrow { max-width: 24rem; margin: 0 auto; }
+label { display: block; margin-bottom: .9rem; }
+input { display: block; width: 100%; margin-top: .25rem; padding: .6rem; font: inherit; border: 1px solid var(--line); border-radius: 4px; }
+button { width: 100%; padding: .65rem; font: inherit; color: var(--white); background: var(--blue); border: 0; border-radius: 4px; cursor: pointer; }
+button:hover { background: var(--ink); }
+:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+/* the passbook cover is the one bold element */
+.passbook { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between;
+  background: var(--blue); color: var(--white); padding: 1.5rem; border-left: 14px solid var(--ink); border-radius: 4px 12px 12px 4px; }
+.passbook p { margin: 0; }
+.balance { font: 2.2rem Georgia, serif; }
+.balance span { display: block; font: .85rem Verdana, sans-serif; }
+.plain { border: 1px solid var(--white); background: transparent; padding-inline: 1rem; }
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1rem 0; align-items: start; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--line); }
+.msg { padding: .75rem 1rem; border-radius: 4px; color: var(--white); }
+.msg.ok { background: var(--green); } .msg.error { background: var(--red); }
